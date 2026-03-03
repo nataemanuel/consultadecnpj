@@ -4,83 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Consulta de CNPJS</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color:rgb(165, 172, 179);
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-    .container {
-      background-color: #ffffff;
-      padding: 40px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 500px;
-      text-align: center;
-      box-shadow: 10px 5px 5px black;
-    }
-    h1 {
-      color: #333;
-      margin-bottom: 20px;
-      font-size: 24px;
-    }
-    label {
-      font-size: 16px;
-      color: #555;
-      margin-bottom: 10px;
-      display: block;
-    }
-    input[type="text"] {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 20px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-      font-size: 16px;
-      color: #333;
-      outline: none;
-      box-sizing: border-box;
-      transition: border 0.3s;
-    }
-    input[type="text"]:focus {
-      border-color: #007bff;
-    }
-    button {
-      margin-top: 30px;
-      background-color: #13aa1b;
-      color: #fff;
-      padding: 12px 20px;
-      font-size: 16px;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      width: 60%;
-      transition: background-color 0.3s;
-    }
-    button:hover {
-      background-color: #298305;
-    }
-    #result {
-      margin-top: 20px;
-      text-align: left;
-      color: #333;
-    }
-    #result h2 {
-      font-size: 18px;
-      margin-bottom: 10px;
-    }
-    #result p {
-      font-size: 16px;
-      line-height: 1.6;
-      margin: 5px 0;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -89,60 +13,12 @@
     
     <label for="cnpj">Digite o CNPJ: </label>
     <input type="text" id="cnpj" maxlength="18" placeholder="Ex: 12.345.678/0001-95" oninput="formatarCNPJ()">
+    
     <button onclick="consultarCNPJ()">Consultar</button>
 
     <div id="result"></div>
   </div>
 
-  <script>
-    
-    function formatarCNPJ() {
-      let cnpj = document.getElementById('cnpj').value;
-      cnpj = cnpj.replace(/[^\d]+/g, ''); 
-      document.getElementById('cnpj').value = cnpj;
-    }
-
-   
-    async function consultarCNPJ() {
-      const cnpj = document.getElementById('cnpj').value.replace(/[^\d]+/g, '');
-
-      if (cnpj.length !== 14) {
-        alert("Insira um CNPJ válido!");
-        return;
-      }
-
-        const url = `https://api.allorigins.win/raw?url=https://receitaws.com.br/v1/cnpj/${cnpj}`;
-      const resultDiv = document.getElementById('result');
-      resultDiv.innerHTML = "Consultando...";
-
-      try {
-        const response = await fetch(url, {
-          headers: { 'Accept': 'application/json' }
-        });
-
-        if (!response.ok) {
-          throw new Error(`Erro ${response.status}: ${response.statusText}`);
-        }
-
-        const data = await response.json();
-
-        if (data.status === "ERROR") {
-          resultDiv.innerHTML = "Erro ao consultar o CNPJ. Verifique o número e tente novamente.";
-        } else {
-          resultDiv.innerHTML = `
-            <h2>Informações da Empresa</h2>
-            <p><strong>Nome:</strong> ${data.nome}</p>
-            <p><strong>Nome Fantasia:</strong> ${data.fantasia}</p>
-            <p><strong>Atividade Principal:</strong> ${data.atividade_principal[0]?.text || 'Não disponível'}</p>
-            <p><strong>Status:</strong> ${data.status}</p>
-            <p><strong>Endereço:</strong> ${data.logradouro}, ${data.numero} - ${data.bairro}, ${data.municipio} - ${data.cep}</p>
-          `;
-        }
-      } catch (error) {
-        resultDiv.innerHTML = `Erro na consulta, digite um CNPJ válido!`;
-      }
-    }
-  </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
